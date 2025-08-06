@@ -1,4 +1,4 @@
-export default function PlotsSection() {
+export default function PlotsSection({ image, loading }) {
   return (
     <section className="col-span-2">
       <div className="bg-slate-800/70 backdrop-blur border border-white/10 rounded-xl p-6 transition">
@@ -11,7 +11,9 @@ export default function PlotsSection() {
         </div>
         <div className="plot-content">
           <p className="text-slate-400">Plot will be generated after code generation</p>
-          {/* <img src={...} alt="Model performance plot" /> */}
+          {!loading ? (
+            <img src={image} alt="Model performance plot" />
+          ) : null}
         </div>
       </div>
     </section>
